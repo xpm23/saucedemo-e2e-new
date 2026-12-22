@@ -53,6 +53,9 @@ docs/             Manual test cases and user stories
 `test.fail()`, so they count as passed while the bug exists. When a bug is fixed, the test
 shows "passed unexpectedly": remove its entry from `known-bugs.js`.
 
-## CI secrets
+## CI (GitHub Actions)
+
+`.github/workflows/playwright.yml` runs only the stable `@smoke` tests on every push and pull
+request to `main` (quality gate). Run the full suite locally with `SPRINT=full-suite npx playwright test`.
 
 Add these as repository secrets: `BASE_URL`, `STANDARD_USER`, `LOCKED_USER`, `USER_PASSWORD`.

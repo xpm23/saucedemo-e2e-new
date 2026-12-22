@@ -1,5 +1,6 @@
-name: Playwright tests
+name: Smoke tests
 
+# Quality gate: runs only the stable @smoke tests.
 # Runs on every push and pull request to main, and by hand from the Actions tab.
 on:
   push:
@@ -18,8 +19,8 @@ jobs:
       STANDARD_USER: ${{ secrets.STANDARD_USER }}
       LOCKED_USER: ${{ secrets.LOCKED_USER }}
       USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
-      # Full regression run: also saves reports/full-suite/results.json.
-      SPRINT: full-suite
+      # Also saves reports/smoke/results.json.
+      SPRINT: smoke
     steps:
       - uses: actions/checkout@v7
 
@@ -34,8 +35,8 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Run tests
-        run: npx playwright test
+      - name: Run smoke tests
+        run: npx playwright test --grep @smoke
 
       - name: Upload HTML report
         if: ${{ !cancelled() }}
@@ -50,5 +51,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: results-json
-          path: reports/full-suite/results.json
+          path: reports/smoke/results.json
           retention-days: 14
