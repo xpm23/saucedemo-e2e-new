@@ -1,0 +1,527 @@
+"TC ID","Feature","User Story ID","Description/Summary","Testing Type","TC Category","Priority","AS (Actor)","GIVEN (Precondition)","Test data","WHEN (Steps)","THEN (Expected Result)","Result (latest)","Est (mins)"
+"TC-001","Login","US-01","Log in with a valid username and password","Functional","Happy Case","High","User","- The Login page is open.
+- The user is logged out.","URL: https://www.saucedemo.com/
+Username: standard_user
+Password: <valid password>","1. Enter the username.
+2. Enter the password.
+3. Click Login.","The Products page opens at https://www.saucedemo.com/inventory.html.","","5"
+"TC-002","Login","US-01","Log in with a wrong username and a valid password","Functional","Negative Case","High","User","- The Login page is open.
+- The user is logged out.","URL: https://www.saucedemo.com/
+Username: <wrong username>
+Password: <valid password>","1. Enter the username.
+2. Enter the password.
+3. Click Login.","The error ""Epic sadface: Username and password do not match any user in this service"" is shown.","","5"
+"TC-003","Login","US-01","Log in with a valid username and a wrong password","Functional","Negative Case","High","User","- The Login page is open.
+- The user is logged out.","URL: https://www.saucedemo.com/
+Username: standard_user
+Password: <wrong password>","1. Enter the username.
+2. Enter the password.
+3. Click Login.","The error ""Epic sadface: Username and password do not match any user in this service"" is shown.","","5"
+"TC-004","Login","US-01","Log in with a wrong username and a wrong password","Functional","Negative Case","Medium","User","- The Login page is open.
+- The user is logged out.","URL: https://www.saucedemo.com/
+Username: <wrong username>
+Password: <wrong password>","1. Enter the username.
+2. Enter the password.
+3. Click Login.","The error ""Epic sadface: Username and password do not match any user in this service"" is shown.","","5"
+"TC-005","Login","US-01","Log in with an empty username","Functional","Negative Case","Medium","User","- The Login page is open.
+- The user is logged out.","URL: https://www.saucedemo.com/
+Username: <empty>
+Password: <valid password>","1. Leave the username empty.
+2. Enter the password.
+3. Click Login.","The error ""Epic sadface: Username is required"" is shown.","","5"
+"TC-006","Login","US-01","Log in with an empty password","Functional","Negative Case","Medium","User","- The Login page is open.
+- The user is logged out.","URL: https://www.saucedemo.com/
+Username: standard_user
+Password: <empty>","1. Enter the username.
+2. Leave the password empty.
+3. Click Login.","The error ""Epic sadface: Password is required"" is shown.","","5"
+"TC-007","Login","US-01","Log in with both fields empty","Functional","Negative Case","Medium","User","- The Login page is open.
+- The user is logged out.","URL: https://www.saucedemo.com/
+Username: <empty>
+Password: <empty>","1. Leave both fields empty.
+2. Click Login.","The error ""Epic sadface: Username is required"" is shown.","","5"
+"TC-008","Login","US-01","Log in as a locked out user","Functional","Negative Case","High","User","- The Login page is open.
+- The user is logged out.","URL: https://www.saucedemo.com/
+Username: locked_out_user
+Password: <valid password>","1. Enter the username.
+2. Enter the password.
+3. Click Login.","The error ""Epic sadface: Sorry, this user has been locked out."" is shown.","","5"
+"TC-009","Session Timeout","US-02","Session is still active at 9:59 after login","Functional","Edge Case","High","User","- The user is logged in as standard_user.
+- The Products page is open.
+- A timer starts at the moment of login.","Wait time after login: 9 minutes 59 seconds","1. Wait until the wait time is reached.
+2. Click the cart icon.","The Cart page opens at https://www.saucedemo.com/cart.html.","","15"
+"TC-010","Session Timeout","US-02","Session has ended at 10:00 after login","Functional","Edge Case","High","User","- The user is logged in as standard_user.
+- The Products page is open.
+- A timer starts at the moment of login.","Wait time after login: 10 minutes 00 seconds","1. Wait until the wait time is reached.
+2. Click the cart icon.","The login page opens with the error ""Epic sadface: You can only access '/cart.html' when you are logged in.""","","15"
+"TC-011","Session Timeout","US-02","Session has ended at 10:01 after login","Functional","Edge Case","High","User","- The user is logged in as standard_user.
+- The Products page is open.
+- A timer starts at the moment of login.","Wait time after login: 10 minutes 01 seconds","1. Wait until the wait time is reached.
+2. Click the cart icon.","The login page opens with the error ""Epic sadface: You can only access '/cart.html' when you are logged in.""","","15"
+"TC-012","Session Timeout","US-02","Activity does not reset the 10-minute timer","Functional","Edge Case","High","User","- The user is logged in as standard_user.
+- The Products page is open.
+- A timer starts at the moment of login.","Activity time: from 0:00 to 9:00 after login
+Wait time after login: 10 minutes 01 seconds","1. Move between the Products page and the Cart page during the activity time.
+2. Open the Products page.
+3. Wait until the wait time is reached.
+4. Click the cart icon.","The login page opens with the error ""Epic sadface: You can only access '/cart.html' when you are logged in.""","","15"
+"TC-013","Session Timeout","US-02","Cart items stay saved after the session ends","Functional","Alternative Case","High","User","- The user is logged in as standard_user.
+- Several products are in the cart.","Products in cart: <product 1>, <product 2>
+Username: standard_user
+Password: <valid password>
+Wait time after login: 10 minutes 01 seconds","1. Wait until the wait time is reached.
+2. Click the cart icon.
+3. Log in again on the login page.
+4. Open the Cart page.","The Cart page shows the same products that were in the cart before the timeout.","","15"
+"TC-014","Session Timeout","US-02","First click after timeout to open /inventory.html goes to login","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- The Cart page is open.
+- The session has timed out (more than 10 minutes since login).","","1. Click Continue Shopping.","The login page opens with the error ""Epic sadface: You can only access '/inventory.html' when you are logged in.""","","15"
+"TC-015","Session Timeout","US-02","First click after timeout to open /checkout-step-one.html goes to login","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- The Cart page is open with one product in the cart.
+- The session has timed out (more than 10 minutes since login).","","1. Click Checkout.","The login page opens with the error ""Epic sadface: You can only access '/checkout-step-one.html' when you are logged in.""","","15"
+"TC-016","Session Timeout","US-02","First click after timeout to open /checkout-step-two.html goes to login","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- Checkout step one is open and all fields are filled.
+- The session has timed out (more than 10 minutes since login).","","1. Click Continue.","The login page opens with the error ""Epic sadface: You can only access '/checkout-step-two.html' when you are logged in.""","","15"
+"TC-017","Session Timeout","US-02","First click after timeout to open /checkout-complete.html goes to login","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- Checkout step two is open with one product in the cart.
+- The session has timed out (more than 10 minutes since login).","","1. Click Finish.","The login page opens with the error ""Epic sadface: You can only access '/checkout-complete.html' when you are logged in.""","","15"
+"TC-018","Session Timeout","US-02","Reload on Products after timeout goes to login","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- The Products page (/inventory.html) is open.
+- The session has timed out (more than 10 minutes since login).","","1. Reload the page.","The login page opens with the error ""Epic sadface: You can only access '/inventory.html' when you are logged in.""","","15"
+"TC-019","Session Timeout","US-02","Reload on Cart after timeout goes to login","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- The Cart page (/cart.html) is open.
+- The session has timed out (more than 10 minutes since login).","","1. Reload the page.","The login page opens with the error ""Epic sadface: You can only access '/cart.html' when you are logged in.""","","15"
+"TC-020","Session Timeout","US-02","Reload on Checkout step one after timeout goes to login","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- The Checkout step one page (/checkout-step-one.html) is open.
+- The session has timed out (more than 10 minutes since login).","","1. Reload the page.","The login page opens with the error ""Epic sadface: You can only access '/checkout-step-one.html' when you are logged in.""","","15"
+"TC-021","Session Timeout","US-02","Reload on Checkout step two after timeout goes to login","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- The Checkout step two page (/checkout-step-two.html) is open.
+- The session has timed out (more than 10 minutes since login).","","1. Reload the page.","The login page opens with the error ""Epic sadface: You can only access '/checkout-step-two.html' when you are logged in.""","","15"
+"TC-022","Session Timeout","US-02","Reload on Checkout complete after timeout goes to login","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- The Checkout complete page (/checkout-complete.html) is open.
+- The session has timed out (more than 10 minutes since login).","","1. Reload the page.","The login page opens with the error ""Epic sadface: You can only access '/checkout-complete.html' when you are logged in.""","","15"
+"TC-023","Session Timeout","US-02","Back from Cart after timeout goes to login","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- The user opened the Cart page from /inventory.html.
+- The session has timed out (more than 10 minutes since login).","","1. Click the browser Back button.","The login page opens with the error ""Epic sadface: You can only access '/inventory.html' when you are logged in.""","","15"
+"TC-024","Session Timeout","US-02","Back from Checkout step one after timeout goes to login","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- The user opened the Checkout step one page from /cart.html.
+- The session has timed out (more than 10 minutes since login).","","1. Click the browser Back button.","The login page opens with the error ""Epic sadface: You can only access '/cart.html' when you are logged in.""","","15"
+"TC-025","Session Timeout","US-02","Back from Checkout step two after timeout goes to login","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- The user opened the Checkout step two page from /checkout-step-one.html.
+- The session has timed out (more than 10 minutes since login).","","1. Click the browser Back button.","The login page opens with the error ""Epic sadface: You can only access '/checkout-step-one.html' when you are logged in.""","","15"
+"TC-026","Session Timeout","US-02","Back from Checkout complete after timeout goes to login","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- The user opened the Checkout complete page from /checkout-step-two.html.
+- The session has timed out (more than 10 minutes since login).","","1. Click the browser Back button.","The login page opens with the error ""Epic sadface: You can only access '/checkout-step-two.html' when you are logged in.""","","15"
+"TC-027","Session Timeout","US-02","Open /inventory.html directly while logged out","Functional","Negative Case","High","User","- The user is logged out.","URL: https://www.saucedemo.com/inventory.html","1. Open the URL in the browser.","The login page opens with the error ""Epic sadface: You can only access '/inventory.html' when you are logged in.""","","5"
+"TC-028","Session Timeout","US-02","Open /cart.html directly while logged out","Functional","Negative Case","High","User","- The user is logged out.","URL: https://www.saucedemo.com/cart.html","1. Open the URL in the browser.","The login page opens with the error ""Epic sadface: You can only access '/cart.html' when you are logged in.""","","5"
+"TC-029","Session Timeout","US-02","Open /checkout-step-one.html directly while logged out","Functional","Negative Case","High","User","- The user is logged out.","URL: https://www.saucedemo.com/checkout-step-one.html","1. Open the URL in the browser.","The login page opens with the error ""Epic sadface: You can only access '/checkout-step-one.html' when you are logged in.""","","5"
+"TC-030","Session Timeout","US-02","Open /checkout-step-two.html directly while logged out","Functional","Negative Case","High","User","- The user is logged out.","URL: https://www.saucedemo.com/checkout-step-two.html","1. Open the URL in the browser.","The login page opens with the error ""Epic sadface: You can only access '/checkout-step-two.html' when you are logged in.""","","5"
+"TC-031","Session Timeout","US-02","Open /checkout-complete.html directly while logged out","Functional","Negative Case","High","User","- The user is logged out.","URL: https://www.saucedemo.com/checkout-complete.html","1. Open the URL in the browser.","The login page opens with the error ""Epic sadface: You can only access '/checkout-complete.html' when you are logged in.""","","5"
+"TC-032","Products","US-03","Each product shows its name, description, price and image","UI","Happy Case","High","User","- The user is logged in as standard_user.
+- The Products page is open.","","1. Look at each product on the list.","- Every product shows its name.
+- Every product shows its description.
+- Every product shows its price.
+- Every product shows its image.","","5"
+"TC-033","Products","US-03","Sort dropdown default and options","UI","Happy Case","Medium","User","- The user is logged in as standard_user.
+- The Products page is open.","","1. Look at the sort dropdown.
+2. Open the sort dropdown.","- Name (A to Z) is selected by default.
+- The dropdown shows Name (A to Z), Name (Z to A), Price (low to high), and Price (high to low).","","5"
+"TC-034","Products","US-03","Products are in A to Z order by default","Functional","Happy Case","Medium","User","- The user is logged in as standard_user.
+- The Products page is open.","","1. Look at the product names.","The products are in alphabetical order by name, A to Z.","","5"
+"TC-035","Products","US-03","Sort by Name (Z to A)","Functional","Alternative Case","Medium","User","- The user is logged in as standard_user.
+- The Products page is open.","Sort option: Name (Z to A)","1. Open the sort dropdown.
+2. Choose the sort option.","The products are in reverse alphabetical order by name, Z to A.","","5"
+"TC-036","Products","US-03","Sort by Name (A to Z) after another sort","Functional","Alternative Case","Medium","User","- The user is logged in as standard_user.
+- The Products page is open.
+- The list is sorted by Name (Z to A).","Sort option: Name (A to Z)","1. Open the sort dropdown.
+2. Choose the sort option.","The products are in alphabetical order by name, A to Z.","","5"
+"TC-037","Products","US-03","Sort by Price (low to high)","Functional","Alternative Case","Medium","User","- The user is logged in as standard_user.
+- The Products page is open.","Sort option: Price (low to high)","1. Open the sort dropdown.
+2. Choose the sort option.","The products are in price order from the lowest to the highest price.","","5"
+"TC-038","Products","US-03","Sort by Price (high to low)","Functional","Alternative Case","Medium","User","- The user is logged in as standard_user.
+- The Products page is open.","Sort option: Price (high to low)","1. Open the sort dropdown.
+2. Choose the sort option.","The products are in price order from the highest to the lowest price.","","5"
+"TC-039","Add to Cart","US-04","Add one product changes its button and shows badge 1","Functional","Happy Case","High","User","- The user is logged in as standard_user.
+- The cart is empty.
+- The Products page is open.","Product: <product 1>","1. Click ""Add to cart"" on the product.","- The product button changes to ""Remove"".
+- The cart badge shows 1.","","5"
+"TC-040","Add to Cart","US-04","Add several products raises badge by 1 each time","Functional","Happy Case","High","User","- The user is logged in as standard_user.
+- The cart is empty.
+- The Products page is open.","Products: <product 1>, <product 2>, <product 3>","1. Click ""Add to cart"" on each product, one by one.
+2. Check the cart badge after each click.","The cart badge goes up by 1 after each click and equals the number of products added.","","5"
+"TC-041","Add to Cart","US-04","Remove one of several products","Functional","Happy Case","High","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- The Products page is open.","Product to remove: <product 1>","1. Click ""Remove"" on the product.","- The product button changes to ""Add to cart"".
+- The cart badge count is 1 less than before.","","5"
+"TC-042","Add to Cart","US-04","Remove the only product hides the badge but keeps the cart icon","UI","Edge Case","Medium","User","- The user is logged in as standard_user.
+- Only one product is in the cart.
+- The Products page is open.","Product to remove: <product 1>","1. Click ""Remove"" on the product.","- The cart badge number is hidden. It does not show ""0"".
+- The cart icon is still visible.","","5"
+"TC-043","Add to Cart","US-04","No badge after login with an empty cart","UI","Edge Case","Low","User","- The user is logged in as standard_user.
+- The cart is empty.
+- The Products page is open.","","1. Look at the cart icon.","The cart icon is visible and no badge number is shown.","","5"
+"TC-044","Add to Cart","US-04","Badge and Remove buttons stay the same after reload","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- The Products page is open.","","1. Note the cart badge count and which products show ""Remove"".
+2. Reload the page.","- The cart badge shows the same count as before the reload.
+- The same products still show ""Remove"".","","5"
+"TC-045","Add to Cart","US-04","Badge and Remove buttons stay the same after Back navigation","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- The Products page is open.","","1. Note the cart badge count and which products show ""Remove"".
+2. Click the cart icon.
+3. Click the browser Back button.","- The Products page shows the same cart badge count as before.
+- The same products still show ""Remove"".","","5"
+"TC-046","Cart","US-05","Cart lists all selected products with their prices","Functional","Happy Case","High","User","- The user is logged in as standard_user.
+- Several products are in the cart.","Products in cart: <product 1>, <product 2>","1. Click the cart icon.","- The Cart page lists exactly the selected products by name.
+- Each product shows the same price as on the Products page.","","5"
+"TC-047","Cart","US-05","Cart shows the quantity of each product","UI","Happy Case","Medium","User","- The user is logged in as standard_user.
+- Several products are in the cart.","Products in cart: <product 1>, <product 2>","1. Click the cart icon.","Each product shows its quantity.","","5"
+"TC-048","Cart","US-05","Empty cart shows no items","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- The cart is empty.","","1. Click the cart icon.","The Cart page shows no products.","","5"
+"TC-049","Cart","US-05","Cart items stay the same after reload","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- The Cart page is open.","Products in cart: <product 1>, <product 2>","1. Reload the page.","The Cart page shows the same products as before the reload.","","5"
+"TC-050","Cart","US-05","Cart items stay the same after Back from Checkout step one","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- The Cart page is open.","Products in cart: <product 1>, <product 2>","1. Click Checkout.
+2. Click the browser Back button.","The Cart page shows the same products as before.","","5"
+"TC-051","Cart","US-05","Continue Shopping opens the Products page with the cart unchanged","Functional","Happy Case","Medium","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- The Cart page is open.","","1. Note the cart badge count.
+2. Click Continue Shopping.","- The Products page opens at https://www.saucedemo.com/inventory.html.
+- The cart badge shows the same count as before.","","5"
+"TC-052","Cart","US-05","Checkout opens Checkout step one","Functional","Happy Case","High","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- The Cart page is open.","","1. Click Checkout.","Checkout step one opens at https://www.saucedemo.com/checkout-step-one.html.","","5"
+"TC-053","Cart","US-05","Checkout with an empty cart opens Checkout step one","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- The cart is empty.
+- The Cart page is open.","","1. Click Checkout.","Checkout step one opens at https://www.saucedemo.com/checkout-step-one.html.","","5"
+"TC-054","Checkout Information","US-06","Continue with all fields filled opens Checkout step two","Functional","Happy Case","High","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","First Name: Anna
+Last Name: Nguyen
+Postal Code: 70000","1. Enter the first name.
+2. Enter the last name.
+3. Enter the postal code.
+4. Click Continue.","Checkout step two opens at https://www.saucedemo.com/checkout-step-two.html.","","5"
+"TC-055","Checkout Information","US-06","Empty First Name shows the First Name error","Functional","Negative Case","Medium","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","First Name: <empty>
+Last Name: Nguyen
+Postal Code: 70000","1. Fill in only the fields that have a value in the test data.
+2. Click Continue.","The error ""Error: First Name is required"" is shown.","","5"
+"TC-056","Checkout Information","US-06","Empty Last Name shows the Last Name error","Functional","Negative Case","Medium","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","First Name: Anna
+Last Name: <empty>
+Postal Code: 70000","1. Fill in only the fields that have a value in the test data.
+2. Click Continue.","The error ""Error: Last Name is required"" is shown.","","5"
+"TC-057","Checkout Information","US-06","Empty Postal Code shows the Postal Code error","Functional","Negative Case","Medium","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","First Name: Anna
+Last Name: Nguyen
+Postal Code: <empty>","1. Fill in only the fields that have a value in the test data.
+2. Click Continue.","The error ""Error: Postal Code is required"" is shown.","","5"
+"TC-058","Checkout Information","US-06","Empty First Name and Last Name shows the First Name error","Functional","Negative Case","Medium","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","First Name: <empty>
+Last Name: <empty>
+Postal Code: 70000","1. Fill in only the fields that have a value in the test data.
+2. Click Continue.","The error ""Error: First Name is required"" is shown.","","5"
+"TC-059","Checkout Information","US-06","Empty First Name and Postal Code shows the First Name error","Functional","Negative Case","Medium","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","First Name: <empty>
+Last Name: Nguyen
+Postal Code: <empty>","1. Fill in only the fields that have a value in the test data.
+2. Click Continue.","The error ""Error: First Name is required"" is shown.","","5"
+"TC-060","Checkout Information","US-06","Empty Last Name and Postal Code shows the Last Name error","Functional","Negative Case","Medium","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","First Name: Anna
+Last Name: <empty>
+Postal Code: <empty>","1. Fill in only the fields that have a value in the test data.
+2. Click Continue.","The error ""Error: Last Name is required"" is shown.","","5"
+"TC-061","Checkout Information","US-06","All fields empty shows the First Name error","Functional","Negative Case","Medium","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","First Name: <empty>
+Last Name: <empty>
+Postal Code: <empty>","1. Fill in only the fields that have a value in the test data.
+2. Click Continue.","The error ""Error: First Name is required"" is shown.","","5"
+"TC-062","Checkout Information","US-06","First Name with only spaces counts as empty","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","First Name: <3 spaces>
+Last Name: Nguyen
+Postal Code: 70000","1. Enter the first name.
+2. Enter the last name.
+3. Enter the postal code.
+4. Click Continue.","The error ""Error: First Name is required"" is shown.","","5"
+"TC-063","Checkout Information","US-06","Last Name with only spaces counts as empty","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","First Name: Anna
+Last Name: <3 spaces>
+Postal Code: 70000","1. Enter the first name.
+2. Enter the last name.
+3. Enter the postal code.
+4. Click Continue.","The error ""Error: Last Name is required"" is shown.","","5"
+"TC-064","Checkout Information","US-06","Postal Code with only spaces counts as empty","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","First Name: Anna
+Last Name: Nguyen
+Postal Code: <3 spaces>","1. Enter the first name.
+2. Enter the last name.
+3. Enter the postal code.
+4. Click Continue.","The error ""Error: Postal Code is required"" is shown.","","5"
+"TC-065","Checkout Information","US-06","Names with digits and symbols are accepted","Functional","Alternative Case","Low","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","First Name: Ann@ 123
+Last Name: O'Brien-2
+Postal Code: 70000","1. Enter the first name.
+2. Enter the last name.
+3. Enter the postal code.
+4. Click Continue.","Checkout step two opens at https://www.saucedemo.com/checkout-step-two.html.","","5"
+"TC-066","Checkout Information","US-06","Postal code with letters and symbols is accepted","Functional","Alternative Case","Low","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","First Name: Anna
+Last Name: Nguyen
+Postal Code: SW1A 1AA#","1. Enter the first name.
+2. Enter the last name.
+3. Enter the postal code.
+4. Click Continue.","Checkout step two opens at https://www.saucedemo.com/checkout-step-two.html.","","5"
+"TC-067","Checkout Information","US-06","Very long values are accepted","Functional","Edge Case","Low","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","First Name: <very long text>
+Last Name: <very long text>
+Postal Code: <very long text>","1. Enter the first name.
+2. Enter the last name.
+3. Enter the postal code.
+4. Click Continue.","Checkout step two opens at https://www.saucedemo.com/checkout-step-two.html.","","5"
+"TC-068","Checkout Information","US-06","Fields are reset after Back from Checkout step two","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","First Name: Anna
+Last Name: Nguyen
+Postal Code: 70000","1. Enter the first name.
+2. Enter the last name.
+3. Enter the postal code.
+4. Click Continue.
+5. Click the browser Back button.","Checkout step one shows First Name, Last Name and Postal Code empty.","","5"
+"TC-069","Checkout Information","US-06","Fields are cleared after reload on Checkout step one","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","First Name: Anna
+Last Name: Nguyen
+Postal Code: 70000","1. Enter the first name.
+2. Enter the last name.
+3. Enter the postal code.
+4. Reload the page.","First Name, Last Name and Postal Code are empty.","","5"
+"TC-070","Checkout Information","US-06","Cancel returns to the Cart","Functional","Alternative Case","Medium","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step one is open.","","1. Click Cancel.","The Cart page opens at https://www.saucedemo.com/cart.html.","","5"
+"TC-071","Checkout Overview","US-07","Overview lists the selected products","Functional","Happy Case","High","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- Checkout step one is filled in.
+- Checkout step two is open.","Products in cart: <product 1>, <product 2>","1. Look at the product list.","The overview lists exactly the products in the cart.","","5"
+"TC-072","Checkout Overview","US-07","Overview shows Payment and Shipping Information","UI","Happy Case","Medium","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- Checkout step one is filled in.
+- Checkout step two is open.","","1. Look at the summary section.","- The Payment Information section is shown.
+- The Shipping Information section is shown.","","5"
+"TC-073","Checkout Overview","US-07","Item total, Tax (8%) and Total for one product","Functional","Happy Case","High","User","- The user is logged in as standard_user.
+- Only one product is in the cart.
+- Checkout step two is open.","Product in cart: <product 1>","1. Look at Item total, Tax and Total.","- Item total equals the price of the product.
+- Tax equals 8% of Item total, rounded to 2 decimals.
+- Total equals Item total + Tax.","","5"
+"TC-074","Checkout Overview","US-07","Item total, Tax (8%) and Total for several products","Functional","Happy Case","High","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- Checkout step two is open.","Products in cart: <product 1>, <product 2>","1. Look at Item total, Tax and Total.","- Item total equals the sum of the product prices.
+- Tax equals 8% of Item total, rounded to 2 decimals.
+- Total equals Item total + Tax.","","5"
+"TC-075","Checkout Overview","US-07","Products and totals stay the same after reload","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- Checkout step two is open.","Products in cart: <product 1>, <product 2>","1. Note Item total, Tax and Total.
+2. Reload the page.","- The overview lists the same products as before the reload.
+- Item total, Tax and Total show the same values as before the reload.","","5"
+"TC-076","Checkout Overview","US-07","Cancel returns to the Products page","Functional","Alternative Case","Medium","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- Checkout step one is filled in.
+- Checkout step two is open.","","1. Click Cancel.","The Products page opens at https://www.saucedemo.com/inventory.html.","","5"
+"TC-077","Checkout Complete","US-08","Finish opens the Checkout complete page","Functional","Happy Case","High","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step two is open.","","1. Click Finish.","The Checkout complete page opens at https://www.saucedemo.com/checkout-complete.html.","","5"
+"TC-078","Checkout Complete","US-08","Confirmation title and dispatch text are shown","UI","Happy Case","Medium","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step two is open.","","1. Click Finish.","- The page shows ""Thank you for your order!"".
+- The page shows ""Your order has been dispatched, and will arrive just as fast as the pony can get there!"".","","5"
+"TC-079","Checkout Complete","US-08","Cart is empty after the order","Functional","Happy Case","High","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step two is open.","","1. Click Finish.
+2. Click the cart icon.","- The cart badge number is hidden.
+- The Cart page shows no products.","","5"
+"TC-080","Checkout Complete","US-08","Cart stays empty after reload on Checkout complete","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- An order has just been completed.
+- The Checkout complete page is open.","","1. Reload the page.
+2. Click the cart icon.","The Cart page shows no products.","","5"
+"TC-081","Checkout Complete","US-08","Back from Checkout complete shows no products and zero totals","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- An order has just been completed.
+- The Checkout complete page is open.","","1. Click the browser Back button.","- Checkout step two opens and lists no products.
+- The totals show ""Item total: $0"", ""Tax: $0.00"", and ""Total: $0.00"".","","5"
+"TC-082","Checkout Complete","US-08","New order after a finished order has only the new products","Functional","Alternative Case","High","User","- The user is logged in as standard_user.
+- An order has just been completed.
+- The Checkout complete page is open.","New product: <product 3>","1. Click Back Home.
+2. Click ""Add to cart"" on the new product.
+3. Click the cart icon.","The Cart page lists only the new product.","","10"
+"TC-083","Checkout Complete","US-08","Back Home returns to the Products page","Functional","Happy Case","Medium","User","- The user is logged in as standard_user.
+- An order has just been completed.
+- The Checkout complete page is open.","","1. Click Back Home.","The Products page opens at https://www.saucedemo.com/inventory.html.","","5"
+"TC-084","Order PDF","US-09","Generate PDF order option is shown after the order","UI","Happy Case","Medium","User","- The user is logged in as standard_user.
+- An order has just been completed with several products.
+- The Checkout complete page is open.","","1. Look at the confirmation page.","The ""Generate PDF order"" option is visible.","","5"
+"TC-085","Order PDF","US-09","Generate PDF order option is hidden before the order is complete","UI","Negative Case","Medium","User","- The user is logged in as standard_user.
+- At least one product is in the cart.
+- Checkout step two is open.","","1. Look at the page.","The ""Generate PDF order"" option is not shown.","","5"
+"TC-086","Order PDF","US-09","Clicking Generate PDF order downloads a PDF","Functional","Happy Case","Medium","User","- The user is logged in as standard_user.
+- An order has just been completed with several products.
+- The Checkout complete page is open.","","1. Click ""Generate PDF order"".","A PDF file downloads to the device.","","5"
+"TC-087","Order PDF","US-09","PDF layout: header, item columns and thank-you line","UI","Happy Case","Low","User","- The user is logged in as standard_user.
+- An order has just been completed with several products.
+- The Checkout complete page is open.","","1. Click ""Generate PDF order"".
+2. Open the PDF.","- The PDF header shows ""Swag Labs"" and ""Order Receipt"".
+- The item list has three columns: Quantity, Description, and Price.
+- The last line is ""Thank you for your order! It has been dispatched, and will arrive just as fast as the pony can get there.""","","5"
+"TC-088","Order PDF","US-09","PDF order date and time use the local time format","Functional","Happy Case","Medium","User","- The user is logged in as standard_user.
+- An order has just been completed with several products.
+- The Checkout complete page is open.","Device time zone: UTC+7
+Order time (device): <local date and time of the order>","1. Click ""Generate PDF order"".
+2. Open the PDF.","The order date and time are in the device local time, in the format ""December 21, 2026 at 10:39 AM"".","","10"
+"TC-089","Order PDF","US-09","PDF shows Ship To and every ordered product with quantity 1","Functional","Happy Case","High","User","- The user is logged in as standard_user.
+- An order has just been completed with several products.
+- The Checkout complete page is open.
+- The order was completed with the shipping information in the test data.","Products in order: <product 1>, <product 2>
+First Name: Anna
+Last Name: Nguyen
+Postal Code: 70000","1. Click ""Generate PDF order"".
+2. Open the PDF.","- Ship To shows Anna Nguyen and 70000.
+- The item list shows each ordered product with its price.
+- Each product shows Quantity 1.","","5"
+"TC-090","Order PDF","US-09","PDF file name uses date and time in UTC","Functional","Happy Case","Medium","User","- The user is logged in as standard_user.
+- An order has just been completed with several products.
+- The Checkout complete page is open.","Device time zone: UTC+7
+Order time (device): <local date and time of the order>","1. Click ""Generate PDF order"".
+2. Look at the downloaded file name.","The file name has the format ""swag-labs-order-YYYY-MM-DD_HH-MM-SS.pdf"", with the date and time in UTC (7 hours before the device time), for example ""swag-labs-order-2026-12-21_03-39-59.pdf"".","","10"
+"TC-091","Order PDF","US-09","PDF file name uses the UTC date when the local date is different","Functional","Edge Case","Low","User","- The user is logged in as standard_user.
+- An order has just been completed with several products.
+- The Checkout complete page is open.","Device time zone: UTC+7
+Order time (device): 00:30 on December 22, 2026","1. Click ""Generate PDF order"".
+2. Look at the downloaded file name.","The file name starts with ""swag-labs-order-2026-12-21_17-30-"", the UTC date and time.","","10"
+"TC-092","Order PDF","US-09","PDF Item total, Tax and Total","Functional","Happy Case","High","User","- The user is logged in as standard_user.
+- An order has just been completed with several products.
+- The Checkout complete page is open.","Products in order: <product 1>, <product 2>","1. Click ""Generate PDF order"".
+2. Open the PDF.","- Item total equals the sum of (quantity × price) for all products.
+- Tax equals 8% of Item total, rounded to 2 decimals.
+- Total equals Item total + Tax.","","5"
+"TC-093","Order PDF","US-09","Generate PDF order after session timeout still downloads the PDF","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- An order has just been completed with several products.
+- The Checkout complete page is open.
+- The session has timed out (more than 10 minutes since login).","","1. Click ""Generate PDF order"".","A PDF file downloads to the device.","","15"
+"TC-094","Logout","US-10","Logout returns to the login page","Functional","Happy Case","High","User","- The user is logged in as standard_user.
+- The Products page is open.","","1. Open the side menu.
+2. Click Logout.","The login page opens at https://www.saucedemo.com/.","","5"
+"TC-095","Logout","US-10","Back after logout from Products does not show the page","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- The Products page (/inventory.html) is open.","","1. Open the side menu.
+2. Click Logout.
+3. Click the browser Back button.","The login page shows the error ""Epic sadface: You can only access '/inventory.html' when you are logged in.""","","5"
+"TC-096","Logout","US-10","Back after logout from Cart does not show the page","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- The Cart page (/cart.html) is open.","","1. Open the side menu.
+2. Click Logout.
+3. Click the browser Back button.","The login page shows the error ""Epic sadface: You can only access '/cart.html' when you are logged in.""","","5"
+"TC-097","Logout","US-10","Back after logout from Checkout step one does not show the page","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- The Checkout step one page (/checkout-step-one.html) is open.","","1. Open the side menu.
+2. Click Logout.
+3. Click the browser Back button.","The login page shows the error ""Epic sadface: You can only access '/checkout-step-one.html' when you are logged in.""","","5"
+"TC-098","Logout","US-10","Back after logout from Checkout step two does not show the page","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- The Checkout step two page (/checkout-step-two.html) is open.","","1. Open the side menu.
+2. Click Logout.
+3. Click the browser Back button.","The login page shows the error ""Epic sadface: You can only access '/checkout-step-two.html' when you are logged in.""","","5"
+"TC-099","Logout","US-10","Back after logout from Checkout complete does not show the page","Functional","Negative Case","High","User","- The user is logged in as standard_user.
+- The Checkout complete page (/checkout-complete.html) is open.","","1. Open the side menu.
+2. Click Logout.
+3. Click the browser Back button.","The login page shows the error ""Epic sadface: You can only access '/checkout-complete.html' when you are logged in.""","","5"
+"TC-100","Logout","US-10","Cart items are kept after logout and new login","Functional","Alternative Case","High","User","- The user is logged in as standard_user.
+- Several products are in the cart.","Products in cart: <product 1>, <product 2>
+Username: standard_user
+Password: <valid password>","1. Open the side menu.
+2. Click Logout.
+3. Log in again.
+4. Click the cart icon.","The Cart page shows the same products as before logout.","","10"
+"TC-101","Side Menu","US-11","Menu button opens the menu with five options","UI","Happy Case","Medium","User","- The user is logged in as standard_user.
+- The Products page is open.","","1. Click the menu button (hamburger icon).","- The side menu opens.
+- The menu shows All Items, Dynamic Catalog, About, Logout, and Reset App State.","","5"
+"TC-102","Side Menu","US-11","All Items opens the Products page","Functional","Happy Case","Medium","User","- The user is logged in as standard_user.
+- The Cart page is open.","","1. Open the side menu.
+2. Click All Items.","The Products page opens at https://www.saucedemo.com/inventory.html.","","5"
+"TC-103","Side Menu","US-11","About opens Sauce Labs in the same tab","Functional","Happy Case","Low","User","- The user is logged in as standard_user.
+- The Products page is open.","","1. Open the side menu.
+2. Click About.","https://saucelabs.com/ opens in the same tab.","","5"
+"TC-104","Side Menu","US-11","Reset App State removes the badge and resets all buttons","Functional","Happy Case","High","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- The Products page is open.","","1. Open the side menu.
+2. Click Reset App State.
+3. Close the side menu.","- The cart badge number is hidden.
+- Every product button shows ""Add to cart"".","","5"
+"TC-105","Side Menu","US-11","Reset App State empties the cart and the user stays logged in","Functional","Happy Case","High","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- The Products page is open.","","1. Open the side menu.
+2. Click Reset App State.
+3. Click the cart icon.","- The Cart page opens at https://www.saucedemo.com/cart.html (the user is still logged in).
+- The Cart page shows no products.","","5"
+"TC-106","Side Menu","US-11","Reset App State on the Cart page hides the badge but keeps the listed products","Functional","Alternative Case","Medium","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- The Cart page is open.","","1. Open the side menu.
+2. Click Reset App State.
+3. Close the side menu.","- The cart badge number is hidden.
+- The Cart page still lists the products.","","5"
+"TC-107","Side Menu","US-11","Products are gone from the Cart page after reload following Reset App State","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- The Cart page is open.","","1. Open the side menu.
+2. Click Reset App State.
+3. Close the side menu.
+4. Reload the page.","- The Cart page shows no products.
+- The cart badge number is hidden.","","5"
+"TC-108","Side Menu","US-11","Checkout after Reset App State on the Cart page still shows the listed products","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- The Cart page is open.","First Name: Anna
+Last Name: Nguyen
+Postal Code: 70000","1. Open the side menu.
+2. Click Reset App State.
+3. Close the side menu.
+4. Click Checkout.
+5. Enter the first name.
+6. Enter the last name.
+7. Enter the postal code.
+8. Click Continue.","Checkout step two lists the same products that the Cart page showed.","","10"
+"TC-109","Side Menu","US-11","Cart stays empty after reload following Reset App State","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- The Products page is open.","","1. Open the side menu.
+2. Click Reset App State.
+3. Reload the page.","- The cart badge number is hidden.
+- Every product button shows ""Add to cart"".","","5"
+"TC-110","Side Menu","US-11","Cart stays empty after Back following Reset App State","Functional","Edge Case","Medium","User","- The user is logged in as standard_user.
+- Several products are in the cart.
+- The Products page was opened from the Cart page.","","1. Open the side menu.
+2. Click Reset App State.
+3. Click the browser Back button.","The Cart page shows no products.","","5"
+"TC-111","Side Menu","US-11","X button closes the menu","UI","Happy Case","Low","User","- The user is logged in as standard_user.
+- The Products page is open.","","1. Open the side menu.
+2. Click the ""X"" button.","The side menu closes.","","5"
+"TC-112","Side Menu","US-11","Dynamic Catalog > Lazy Load opens the Lazy Load page","Functional","Happy Case","Medium","User","- The user is logged in as standard_user.
+- The Products page is open.","Option: Lazy Load
+URL: https://www.saucedemo.com/dynamic-catalog-lazy-load.html","1. Open the side menu.
+2. Click Dynamic Catalog.
+3. Click Lazy Load.","The Lazy Load page opens at https://www.saucedemo.com/dynamic-catalog-lazy-load.html.","","5"
+"TC-113","Side Menu","US-11","Dynamic Catalog > Spinner opens the Spinner page","Functional","Happy Case","Medium","User","- The user is logged in as standard_user.
+- The Products page is open.","Option: Spinner
+URL: https://www.saucedemo.com/dynamic-catalog-spinner.html","1. Open the side menu.
+2. Click Dynamic Catalog.
+3. Click Spinner.","The Spinner page opens at https://www.saucedemo.com/dynamic-catalog-spinner.html.","","5"
+"TC-114","Side Menu","US-11","Dynamic Catalog > Slider opens the Slider page","Functional","Happy Case","Medium","User","- The user is logged in as standard_user.
+- The Products page is open.","Option: Slider
+URL: https://www.saucedemo.com/dynamic-catalog-slider.html","1. Open the side menu.
+2. Click Dynamic Catalog.
+3. Click Slider.","The Slider page opens at https://www.saucedemo.com/dynamic-catalog-slider.html.","","5"
