@@ -8,6 +8,18 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  # Scheduled run is off for now. Remove the # to turn it on.
+  # schedule:
+  #   - cron: '0 1 * * 1-5'   # 01:00 UTC, Monday to Friday
+
+# The job only needs to read the code.
+permissions:
+  contents: read
+
+# A new push cancels the older run on the same branch or pull request.
+concurrency:
+  group: smoke-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
