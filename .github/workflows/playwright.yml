@@ -1,7 +1,9 @@
-name: Smoke tests
+name: Playwright tests
+# Name of each run in the Actions tab: smoke runs show the commit message or the PR title.
+run-name: ${{ github.event_name == 'schedule' && 'Nightly run - full suite' || format('Smoke tests - {0}', github.event.head_commit.message || github.event.pull_request.title || 'run by hand') }}
 
-# Quality gate: runs only the stable @smoke tests.
-# Runs on every push and pull request to main, and by hand from the Actions tab.
+# Push, pull request, or by hand: only the stable @smoke tests (quality gate).
+# Schedule: all tests.
 on:
   push:
     branches: [main]
@@ -18,7 +20,7 @@ permissions:
 
 # A new push cancels the older run on the same branch or pull request.
 concurrency:
-  group: smoke-${{ github.ref }}
+  group: ${{ github.event_name == 'schedule' && 'nightly' || 'smoke' }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -31,8 +33,8 @@ jobs:
       STANDARD_USER: ${{ secrets.STANDARD_USER }}
       LOCKED_USER: ${{ secrets.LOCKED_USER }}
       USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
-      # Also saves reports/smoke/results.json.
-      SPRINT: smoke
+      # Nightly run only: also saves reports/full-suite/results.json. Empty = HTML report only.
+      SPRINT: ${{ github.event_name == 'schedule' && 'full-suite' || '' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -47,8 +49,15 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
+      # Push, pull request, or by hand
       - name: Run smoke tests
+        if: ${{ github.event_name != 'schedule' }}
         run: npx playwright test --grep @smoke
+
+      # Nightly run only
+      - name: Run full suite (nightly)
+        if: ${{ github.event_name == 'schedule' }}
+        run: npx playwright test
 
       - name: Upload HTML report
         if: ${{ !cancelled() }}
@@ -58,10 +67,11 @@ jobs:
           path: playwright-report/
           retention-days: 14
 
+      # Nightly run only
       - name: Upload JSON results
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && github.event_name == 'schedule' }}
         uses: actions/upload-artifact@v7
         with:
           name: results-json
-          path: reports/smoke/results.json
+          path: reports/full-suite/results.json
           retention-days: 14
