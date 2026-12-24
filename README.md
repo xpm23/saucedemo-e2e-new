@@ -20,7 +20,7 @@ npx playwright test                         # daily run, HTML report only
 npx playwright test --grep @smoke           # smoke tests
 npx playwright test --grep @US-06           # one user story
 npx playwright test --grep @cart            # one feature
-npx playwright test tests/us01-login.spec.js # one feature
+npx playwright test tests/us01-login.spec.js # one spec file
 SPRINT=sprint-1 npx playwright test         # also saves reports/sprint-1/results.json
 SPRINT=full-suite npx playwright test       # full regression, saves reports/full-suite/results.json
 npx playwright show-report                  # open the HTML report
