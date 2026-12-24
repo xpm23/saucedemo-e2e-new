@@ -27,7 +27,7 @@ export const invalidShippingInfo = [
 ];
 
 export const acceptedShippingInfo = [
-  { id: 'TC-065', title: 'Names with digits and symbols are accepted', tags: ['@core', '@low'], info: shippingInfo.symbolsInNames },
-  { id: 'TC-066', title: 'Postal code with letters and symbols is accepted', tags: ['@core', '@low'], info: shippingInfo.symbolsInPostalCode },
+  { id: 'TC-065', title: 'Names with digits and symbols are accepted', tags: ['@alternative', '@low'], info: shippingInfo.symbolsInNames },
+  { id: 'TC-066', title: 'Postal code with letters and symbols is accepted', tags: ['@alternative', '@low'], info: shippingInfo.symbolsInPostalCode },
   { id: 'TC-067', title: 'Very long values are accepted', tags: ['@edge', '@low'], info: shippingInfo.veryLong },
 ];

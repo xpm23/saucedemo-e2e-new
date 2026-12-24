@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/index.js';
 import { urls, product1, shippingInfo, invalidShippingInfo, acceptedShippingInfo, knownBugs } from '../test-data/index.js';
 
-test.describe('US-06 Enter shipping information', { tag: '@US-06' }, () => {
+test.describe('US-06 Enter shipping information', { tag: ['@US-06', '@checkout-information'] }, () => {
   test.beforeEach(async ({ session, shop }) => {
     await session.openProducts();
     await shop.openCheckoutInfo([product1]);
@@ -52,7 +52,7 @@ test.describe('US-06 Enter shipping information', { tag: '@US-06' }, () => {
     await expect.soft(checkoutInfoPage.postalCodeInput).toHaveValue('');
   });
 
-  test('TC-070 Cancel returns to the Cart', { tag: ['@core', '@medium'] }, async ({ page, checkoutInfoPage }) => {
+  test('TC-070 Cancel returns to the Cart', { tag: ['@alternative', '@medium'] }, async ({ page, checkoutInfoPage }) => {
     await checkoutInfoPage.clickCancel();
 
     await expect(page).toHaveURL(urls.cart);

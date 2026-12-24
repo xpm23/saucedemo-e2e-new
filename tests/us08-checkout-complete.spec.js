@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/index.js';
 import { urls, messages, product1, product3 } from '../test-data/index.js';
 
-test.describe('US-08 Complete the order', { tag: '@US-08' }, () => {
+test.describe('US-08 Complete the order', { tag: ['@US-08', '@checkout-complete'] }, () => {
   test.beforeEach(async ({ session }) => {
     await session.openProducts();
   });
@@ -68,7 +68,7 @@ test.describe('US-08 Complete the order', { tag: '@US-08' }, () => {
       await expect.soft(checkoutOverviewPage.total).toHaveText(messages.overview.emptyTotal);
     });
 
-    test('TC-082 New order after a finished order has only the new products', { tag: ['@core', '@high'] }, async ({ page, checkoutCompletePage, productsPage, shop, cartPage }) => {
+    test('TC-082 New order after a finished order has only the new products', { tag: ['@alternative', '@high'] }, async ({ page, checkoutCompletePage, productsPage, shop, cartPage }) => {
       await checkoutCompletePage.clickBackHome();
       await page.waitForURL(`**${urls.products}`);
       await productsPage.addToCart(product3.name);

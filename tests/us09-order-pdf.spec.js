@@ -8,7 +8,7 @@ const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // The device time zone is UTC+7 for all PDF tests (US-09).
 test.use({ timezoneId: pdfTime.timezoneId });
 
-test.describe('US-09 Generate a PDF of my order', { tag: '@US-09' }, () => {
+test.describe('US-09 Generate a PDF of my order', { tag: ['@US-09', '@order-pdf'] }, () => {
   test.beforeEach(async ({ page, session }) => {
     // Fake clock, started at the real time, so tests can later set a fixed order time.
     await page.clock.install();

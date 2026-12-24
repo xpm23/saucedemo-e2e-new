@@ -3,7 +3,7 @@ import { urls, messages, product1, product2, formatPrice, expectedTotals } from 
 
 const products = [product1, product2];
 
-test.describe('US-07 Review the order summary', { tag: '@US-07' }, () => {
+test.describe('US-07 Review the order summary', { tag: ['@US-07', '@checkout-overview'] }, () => {
   test.beforeEach(async ({ session }) => {
     await session.openProducts();
   });
@@ -70,7 +70,7 @@ test.describe('US-07 Review the order summary', { tag: '@US-07' }, () => {
       await expect.soft(checkoutOverviewPage.total).toHaveText(`Total: ${formatPrice(totals.total)}`);
     });
 
-    test('TC-076 Cancel returns to the Products page', { tag: ['@core', '@medium'] }, async ({ page, checkoutOverviewPage }) => {
+    test('TC-076 Cancel returns to the Products page', { tag: ['@alternative', '@medium'] }, async ({ page, checkoutOverviewPage }) => {
       await checkoutOverviewPage.clickCancel();
 
       await expect(page).toHaveURL(urls.products);

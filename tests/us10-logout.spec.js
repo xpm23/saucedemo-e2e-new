@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/index.js';
 import { users, urls, messages, product1, product2 } from '../test-data/index.js';
 
-test.describe('US-10 Log out', { tag: '@US-10' }, () => {
+test.describe('US-10 Log out', { tag: ['@US-10','@logout'] }, () => {
   // Real login (not the saved session): the Back tests need the browser history
   // to start on the login page, like a real user.
   test.beforeEach(async ({ session }) => {
@@ -37,7 +37,7 @@ test.describe('US-10 Log out', { tag: '@US-10' }, () => {
     });
   }
 
-  test('TC-100 Cart items are kept after logout and new login', { tag: ['@core', '@high'] }, async ({ page, shop, header, sideMenu, loginPage, cartPage }) => {
+  test('TC-100 Cart items are kept after logout and new login', { tag: ['@alternative', '@high'] }, async ({ page, shop, header, sideMenu, loginPage, cartPage }) => {
     const products = [product1, product2];
     await shop.addProducts(products);
 

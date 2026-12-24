@@ -19,6 +19,7 @@ cp .env.example .env   # then fill in the values
 npx playwright test                         # daily run, HTML report only
 npx playwright test --grep @smoke           # smoke tests
 npx playwright test --grep @US-06           # one user story
+npx playwright test --grep @cart            # one feature
 npx playwright test tests/us01-login.spec.js # one feature
 SPRINT=sprint-1 npx playwright test         # also saves reports/sprint-1/results.json
 SPRINT=full-suite npx playwright test       # full regression, saves reports/full-suite/results.json
@@ -38,7 +39,8 @@ docs/             Manual test cases and user stories
 ## Tags
 
 - `@US-01` ... `@US-11`: user story
-- `@smoke` (High Happy Case), `@validation` (Negative), `@edge` (Edge), `@core` (Alternative)
+- Feature: `@login`, `@session-timeout`, `@products`, `@add-to-cart`, `@cart`, `@checkout-information`, `@checkout-overview`, `@checkout-complete`, `@order-pdf`, `@logout`, `@side-menu`
+- `@smoke` (High Happy Case), `@validation` (Negative), `@edge` (Edge), `@alternative` (Alternative)
 - `@high`, `@medium`, `@low`: priority
 
 ## Notes

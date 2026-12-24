@@ -5,7 +5,7 @@ const products = [product1, product2];
 const productNames = products.map((product) => product.name);
 const allAddToCart = allProducts.map(() => 'Add to cart');
 
-test.describe('US-11 Use the side menu', { tag: '@US-11' }, () => {
+test.describe('US-11 Use the side menu', { tag: ['@US-11', '@side-menu'] }, () => {
   test.beforeEach(async ({ session }) => {
     await session.openProducts();
   });
@@ -139,11 +139,11 @@ test.describe('US-11 Use the side menu', { tag: '@US-11' }, () => {
       await sideMenu.close();
     });
 
-    test('TC-106a Reset App State on the Cart page hides the badge', { tag: ['@core', '@medium'] }, async ({ header }) => {
+    test('TC-106a Reset App State on the Cart page hides the badge', { tag: ['@alternative', '@medium'] }, async ({ header }) => {
       await expect(header.cartBadge).toBeHidden();
     });
 
-    test('TC-106b Reset App State on the Cart page keeps the listed products', { tag: ['@core', '@medium'] }, async ({ cartPage }) => {
+    test('TC-106b Reset App State on the Cart page keeps the listed products', { tag: ['@alternative', '@medium'] }, async ({ cartPage }) => {
       await expect(cartPage.itemNames).toHaveText(productNames);
     });
 

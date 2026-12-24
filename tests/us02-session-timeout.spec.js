@@ -5,13 +5,13 @@ const loginRequired = messages.login.loginRequired;
 
 // The 10-minute timeout is simulated by removing the session cookie (see test-data/session.js).
 // TC-009 to TC-012 need a real 10-minute wait at an exact second, so they stay manual.
-test.describe('US-02 Session ends after 10 minutes', { tag: '@US-02' }, () => {
+test.describe('US-02 Session ends after 10 minutes', { tag: ['@US-02', '@session-timeout'] }, () => {
   test.describe('after timeout', () => {
     test.beforeEach(async ({ session }) => {
       await session.openProducts();
     });
 
-    test('TC-013 Cart items stay saved after the session ends', { tag: ['@core', '@high'] }, async ({ session, shop, header, loginPage, cartPage }) => {
+    test('TC-013 Cart items stay saved after the session ends', { tag: ['@alternative', '@high'] }, async ({ session, shop, header, loginPage, cartPage }) => {
       const products = [product1, product2];
       await shop.addProducts(products);
       await session.expire();

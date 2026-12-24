@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/index.js';
 import { users, urls, invalidLogins } from '../test-data/index.js';
 
-test.describe('US-01 Log in', { tag: '@US-01' }, () => {
+test.describe('US-01 Log in', { tag: ['@US-01','@login'] }, () => {
   // Start logged out: do not use the saved login session.
   test.use({ storageState: { cookies: [], origins: [] } });
 

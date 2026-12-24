@@ -4,7 +4,7 @@ import { urls, product1, product2, formatPrice } from '../test-data/index.js';
 const products = [product1, product2];
 const productNames = products.map((product) => product.name);
 
-test.describe('US-05 View my cart', { tag: '@US-05' }, () => {
+test.describe('US-05 View my cart', { tag: ['@US-05', '@cart'] }, () => {
   test.beforeEach(async ({ session }) => {
     await session.openProducts();
   });

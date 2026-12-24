@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/index.js';
 import { product1, product2, product3 } from '../test-data/index.js';
 
-test.describe('US-04 Add and remove items from the cart', { tag: '@US-04' }, () => {
+test.describe('US-04 Add and remove items from the cart', { tag: ['@US-04', '@add-to-cart'] }, () => {
   test.beforeEach(async ({ session }) => {
     await session.openProducts();
   });
