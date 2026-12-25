@@ -1,3 +1,6 @@
+
+[![Playwright tests](https://github.com/xpm23/saucedemo-e2e-new/actions/workflows/playwright.yml/badge.svg)](https://github.com/xpm23/saucedemo-e2e-new/actions/workflows/playwright.yml)
+
 # Sauce Demo E2E tests (Playwright + JavaScript)
 
 Automated tests for https://www.saucedemo.com, built from
